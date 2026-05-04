@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete HTML Tags Reference - Professional Documentation by AediaX Tech">
+    <meta name="author" content="Amresh Bhuyan, AediaX Tech Private Limited">
+    <title>HTML Tags Complete Reference | AediaX Tech</title>
+    <!-- AediaX Icon & Favicon -->
+    <link rel="icon" type="image/png" href="https://www.aediax.com/logo512.png">
+    <!-- Prism.js Core + VS Code Light Theme + Line Numbers -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+    <!-- Prism JS with HTML/CSS support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    <!-- Font Awesome 6 (Icons only, no emojis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== PROFESSIONAL LIGHT THEME ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fc;
+            font-family: 'Times New Roman', Georgia, 'Times New Roman', Times, serif;
+            color: #1e2a3e;
+            line-height: 1.55;
+            padding: 2rem 1.5rem;
+        }
+
+        /* LaTeX-like A4 document container */
+        .document-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            padding: 2.2rem 2.5rem;
+            position: relative;
+        }
+
+        /* Watermark with AediaX (light, elegant) */
+        .watermark {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            opacity: 0.08;
+            pointer-events: none;
+            font-family: 'Times New Roman', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #2c3e66;
+            transform: rotate(-2deg);
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        .watermark-logo {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            opacity: 0.12;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            color: #2c3e66;
+        }
+        .watermark-logo img {
+            width: 28px;
+            height: 28px;
+            opacity: 0.6;
+        }
+
+        /* Header - LaTeX style */
+        .doc-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            border-bottom: 2px solid #dce4f0;
+            padding-bottom: 1.2rem;
+        }
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            color: #1f3b62;
+            font-family: 'Times New Roman', serif;
+        }
+        .doc-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.6rem 0 0.2rem;
+            color: #0a2540;
+        }
+        .prepared-by {
+            font-size: 0.9rem;
+            color: #4a627a;
+            margin-top: 0.4rem;
+            font-style: italic;
+        }
+        .prepared-by i {
+            margin-right: 5px;
+        }
+
+        /* Section Styles like LaTeX \section{} */
+        .section {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-family: 'Times New Roman', serif;
+            border-left: 5px solid #2c7da0;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #1f3b62;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .subsection-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.8rem;
+            color: #2c3e66;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .subsubsection {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem;
+            color: #2c5282;
+        }
+
+        /* Code Blocks - VS Code Light Theme (Prism customization) */
+        pre[class*="language-"] {
+            background: #f6f8fa !important;
+            border: 1px solid #e1e4e8 !important;
+            border-radius: 6px !important;
+            font-size: 0.85rem !important;
+            font-family: 'Courier New', 'Fira Code', monospace !important;
+            margin: 0.8rem 0 !important;
+            box-shadow: none;
+        }
+        code[class*="language-"] {
+            font-family: 'Courier New', 'Fira Code', monospace !important;
+            font-size: 0.85rem;
+            background: transparent;
+        }
+        .code-wrapper {
+            position: relative;
+            margin: 1rem 0;
+        }
+        .code-label {
+            background: #eef2f7;
+            font-size: 0.7rem;
+            font-family: monospace;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 0.3rem;
+            color: #2c3e66;
+            font-weight: 500;
+        }
+        .code-label i {
+            margin-right: 4px;
+        }
+
+        /* Output Demo Box (simulates browser output) */
+        .output-demo {
+            background: #fefefe;
+            border: 1px solid #e2edf2;
+            border-left: 4px solid #2c7da0;
+            padding: 0.8rem 1.2rem;
+            margin: 0.8rem 0 1.2rem;
+            font-family: 'Times New Roman', serif;
+            font-size: 0.95rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .output-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #6c8fb3;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Tables (LaTeX booktabs style) */
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            background: white;
+        }
+        .doc-table th {
+            background: #f1f5f9;
+            border-bottom: 2px solid #cbd5e1;
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+            font-weight: 700;
+        }
+        .doc-table td {
+            padding: 0.5rem 0.8rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .doc-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Grid utilities */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 0.8rem 0;
+        }
+        .info-card {
+            background: #fefefe;
+            border: 1px solid #e9edf2;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        hr {
+            margin: 1.6rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #e2e8f0, transparent);
+        }
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c86a3;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.2rem;
+            font-family: 'Times New Roman', serif;
+        }
+        i, .fa, .fas, .far {
+            font-style: normal;
+        }
+        a {
+            color: #2c7da0;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 700px) {
+            .document-container { padding: 1.2rem; }
+            .two-col-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="document-container">
+    <!-- Watermark elements (light, professional) -->
+    <div class="watermark">AediaX Tech Pvt Ltd</div>
+    <div class="watermark-logo">
+        <img src="https://www.aediax.com/logo512.png" alt="AediaX logo">
+        <span>AediaX</span>
+    </div>
+
+    <!-- Document Header like LaTeX title -->
+    <div class="doc-header">
+        <div class="company-name">
+            <i class="fas fa-building"></i> AediaX Tech Private Limited
+        </div>
+        <div class="doc-title">
+            <i class="fas fa-code"></i> HTML Tags & Document Structure
+        </div>
+        <div class="prepared-by">
+            <i class="fas fa-user-edit"></i> Prepared by Amresh Bhuyan &nbsp;|&nbsp; 
+            <i class="fas fa-calendar-alt"></i> Complete Reference
+        </div>
+    </div>
+
+    <!-- ========== SECTION 1: WHAT IS HTML ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-question-circle"></i> 1. What is HTML?
+        </div>
+        <p><strong>HTML (HyperText Markup Language)</strong> is the standard markup language used to create web pages. It defines the structure and content of a webpage using a system of elements and tags. Browsers interpret HTML documents to render visual and interactive pages.</p>
+        <div class="code-wrapper">
+            <div class="code-label"><i class="fas fa-code"></i> Basic HTML Document</div>
+            <pre class="line-numbers"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Document Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, AediaX&lt;/h1&gt;
+    &lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <div class="output-demo">
+            <div class="output-label"><i class="fas fa-desktop"></i> BROWSER OUTPUT</div>
+            <h1 style="font-size:1.6rem; margin:0 0 4px 0;">Hello, AediaX</h1>
+            <p style="margin:0;">This is a paragraph.</p>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 2: TAGS EXPLAINED ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-tags"></i> 2. HTML Tags: Definition & Types
+        </div>
+        <p><strong>HTML tags</strong> are keywords enclosed in angle brackets <code>&lt; &gt;</code> that define how content is structured. Most tags come in pairs (opening and closing), but some are self-closing.</p>
+        <div class="two-col-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-layer-group"></i> Paired (Container) Tags</h3>
+                <p>Contain content between opening and closing tags.</p>
+                <pre class="line-numbers" style="margin:0.5rem 0;"><code class="language-html">&lt;h1&gt;Heading&lt;/h1&gt;
+&lt;p&gt;Text paragraph&lt;/p&gt;</code></pre>
+                <div class="output-demo" style="margin-top:8px;"><strong>Output:</strong> Heading (large) + paragraph text.</div>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-grip-lines-vertical"></i> Self-Closing (Empty) Tags</h3>
+                <p>No separate closing tag. e.g., <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;hr&gt;</code></p>
+                <pre class="line-numbers" style="margin:0.5rem 0;"><code class="language-html">&lt;img src="image.jpg" alt="photo"&gt;
+&lt;br&gt;Line break&lt;hr&gt;</code></pre>
+                <div class="output-demo">[ image placeholder ] Line break + horizontal ruler</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 3: DOCTYPE + TREE STRUCTURE ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-sitemap"></i> 3. DOCTYPE & HTML Tree (DOM)
+        </div>
+        <p>The <code>&lt;!DOCTYPE html&gt;</code> declaration ensures the browser interprets the document in standards mode (no quirks). The HTML document builds a hierarchical tree structure known as the DOM (Document Object Model).</p>
+        <div class="code-wrapper">
+            <div class="code-label"><i class="fas fa-diagram-tree"></i> DOM Tree Example</div>
+            <pre class="line-numbers"><code class="language-html">&lt;html&gt;               <!-- root -->
+  &lt;head&gt;
+    &lt;title&gt;Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;p&gt;Hello&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <div class="output-demo">
+            <span class="output-label"><i class="fas fa-share-alt"></i> RELATIONSHIPS</span>
+            <code>&lt;html&gt;</code> is parent of <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code>. <br>
+            <code>&lt;div&gt;</code> is child of <code>&lt;body&gt;</code>, sibling of other elements. Descendants: <code>&lt;p&gt;</code> inside <code>&lt;div&gt;</code>.
+        </div>
+    </div>
+
+    <!-- ========== SECTION 4: META TAGS AND METADATA ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-cog"></i> 4. Meta Tags & Metadata
+        </div>
+        <p><strong>Metadata</strong> provides information about the HTML document (not displayed). It resides inside <code>&lt;head&gt;</code> and is used by browsers, search engines, and social networks.</p>
+        <div class="code-wrapper">
+            <div class="code-label"><i class="fas fa-meta"></i> Essential Meta Tags</div>
+            <pre class="line-numbers"><code class="language-html">&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;meta name="description" content="Complete HTML notes by AediaX Tech"&gt;
+&lt;meta name="keywords" content="HTML, tags, meta, web development"&gt;
+&lt;meta name="author" content="Amresh Bhuyan"&gt;
+&lt;meta name="robots" content="index, follow"&gt;
+&lt;meta property="og:title" content="AediaX HTML Reference"&gt;
+&lt;meta property="og:image" content="https://www.aediax.com/logo512.png"&gt;
+&lt;meta http-equiv="refresh" content="60"&gt;</code></pre>
+        </div>
+        <table class="doc-table">
+            <thead><tr><th>Meta Type</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td>Charset</td><td>Defines character encoding (UTF-8 supports all languages).</td></tr>
+                <tr><td>Viewport</td><td>Controls responsive scaling on mobile devices.</td></tr>
+                <tr><td>Description</td><td>SEO snippet shown in search results.</td></tr>
+                <tr><td>Open Graph</td><td>Controls social media previews (title, image).</td></tr>
+                <tr><td>Robots</td><td>Instructions for web crawlers (index/follow).</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========== SECTION 5: TEXT FORMATTING & LISTS ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-font"></i> 5. Text Formatting & List Elements
+        </div>
+        <div class="code-wrapper">
+            <pre class="line-numbers"><code class="language-html">&lt;b&gt;Bold&lt;/b&gt; | &lt;i&gt;Italic&lt;/i&gt; | &lt;u&gt;Underline&lt;/u&gt; | &lt;mark&gt;Highlight&lt;/mark&gt;
+&lt;strong&gt;Strong importance&lt;/strong&gt; &lt;em&gt;Emphasized&lt;/em&gt;
+&lt;ul&gt;&lt;li&gt;Unordered item&lt;/li&gt;&lt;li&gt;Another item&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;First step&lt;/li&gt;&lt;li&gt;Second step&lt;/li&gt;&lt;/ol&gt;</code></pre>
+        </div>
+        <div class="output-demo">
+            <div class="output-label"><i class="fas fa-eye"></i> Rendered Output</div>
+            <b>Bold</b> | <i>Italic</i> | <u>Underline</u> | <mark>Highlight</mark><br>
+            <strong>Strong importance</strong> <em>Emphasized</em>
+            <ul style="margin:6px 0 0 20px;"><li>Unordered item</li><li>Another item</li></ul>
+            <ol style="margin:0 0 0 20px;"><li>First step</li><li>Second step</li></ol>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 6: LINKS AND MEDIA ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-link"></i> 6. Hyperlinks & Media
+        </div>
+        <div class="two-col-grid">
+            <div class="info-card">
+                <div class="subsubsection"><i class="fas fa-link"></i> Anchor Tag</div>
+                <pre><code class="language-html">&lt;a href="https://www.aediax.com"&gt;Visit AediaX&lt;/a&gt;
+&lt;a href="mailto:info@aediax.com"&gt;Email Us&lt;/a&gt;</code></pre>
+                <div><a href="#">Visit AediaX</a> (demo) &nbsp;| <a href="#">Email Us</a></div>
+            </div>
+            <div class="info-card">
+                <div class="subsubsection"><i class="fas fa-image"></i> Images</div>
+                <pre><code class="language-html">&lt;img src="https://www.aediax.com/logo512.png"
+                     width="70" alt="AediaX Logo"&gt;</code></pre>
+                <div><img src="https://www.aediax.com/logo512.png" width="70" alt="AediaX Logo" style="background:#f0f2f5; padding:4px; border-radius:12px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 7: TABLES ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-table"></i> 7. HTML Tables
+        </div>
+        <div class="code-wrapper">
+            <pre class="line-numbers"><code class="language-html"><table border="1" style="border-collapse:collapse;">
+ <thead><tr><th>Tag</th><th>Description</th></tr></thead>
+ <tbody>
+  <tr><td>&lt;table&gt;</td><td>Defines a table</td></tr>
+  <tr><td>&lt;tr&gt;</td><td>Table row</td></tr>
+  <tr><td>&lt;td&gt;</td><td>Table data cell</td></tr>
+ </tbody>
+</table></code></pre>
+        </div>
+        <div class="output-demo">
+            <table style="width:100%; border-collapse:collapse;">
+                <thead><tr style="background:#eef2fa;"><th>Tag</th><th>Description</th></tr></thead>
+                <tbody><tr><td>&lt;table&gt;</td><td>Defines a table</td></tr><tr><td>&lt;tr&gt;</td><td>Table row</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 8: FORMS & INPUTS ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-wpforms"></i> 8. Forms & Input Elements
+        </div>
+        <pre class="line-numbers"><code class="language-html">&lt;form&gt;
+  &lt;input type="text" placeholder="Your name"&gt;
+  &lt;input type="email" placeholder="Email"&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        <div class="output-demo">
+            <input type="text" placeholder="Your name" style="border:1px solid #ccc; padding:6px; margin-right:8px;">
+            <input type="email" placeholder="Email" style="border:1px solid #ccc; padding:6px; margin-right:8px;">
+            <button style="background:#2c7da0; border:none; color:white; padding:6px 12px; border-radius:4px;">Submit</button>
+            <div style="font-size:0.7rem; margin-top:6px;">Typical form controls: text, email, button.</div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 9: ATTRIBUTES REFERENCE ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-cogs"></i> 9. Common HTML Attributes
+        </div>
+        <table class="doc-table">
+            <thead><tr><th>Attribute</th><th>Used on</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td>id</td><td>Global</td><td>Unique identifier for element</td></tr>
+                <tr><td>class</td><td>Global</td><td>CSS class hook</td></tr>
+                <tr><td>src</td><td>img, script, iframe</td><td>Source URL</td></tr>
+                <tr><td>href</td><td>a, link</td><td>Hyperlink destination</td></tr>
+                <tr><td>alt</td><td>img</td><td>Alternative text for accessibility</td></tr>
+                <tr><td>target</td><td>a</td><td>_blank (new tab) or _self</td></tr>
+                <tr><td>style</td><td>Global</td><td>Inline CSS styling</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========== SECTION 10: SEMANTIC LAYOUT TAGS ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-boxes"></i> 10. Semantic Layout (HTML5)
+        </div>
+        <p>Semantic elements improve accessibility and SEO: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</p>
+        <pre class="line-numbers"><code class="language-html">&lt;header&gt;Page Header&lt;/header&gt;
+&lt;nav&gt;Navigation links&lt;/nav&gt;
+&lt;main&gt;&lt;article&gt;Core content&lt;/article&gt;&lt;/main&gt;
+&lt;footer&gt;Copyright info&lt;/footer&gt;</code></pre>
+        <div class="output-demo">
+            <i class="fas fa-check-circle"></i> <strong>Benefit:</strong> Clear document outline, improves SEO and screen reader navigation.
+        </div>
+    </div>
+
+    <!-- ========== SECTION 11: COMPLETE EXAMPLE (FULL PAGE) ========== -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-laptop-code"></i> 11. Complete HTML Document Example
+        </div>
+        <div class="code-wrapper">
+            <div class="code-label"><i class="fas fa-file-alt"></i> Full Boilerplate with Metadata</div>
+            <pre class="line-numbers"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="AediaX Tech HTML Guide"&gt;
+    &lt;meta name="author" content="Amresh Bhuyan"&gt;
+    &lt;link rel="icon" href="https://www.aediax.com/logo512.png"&gt;
+    &lt;title&gt;AediaX - Complete Reference&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;&lt;h1&gt;AediaX Tech Private Limited&lt;/h1&gt;&lt;/header&gt;
+    &lt;main&gt;&lt;p&gt;Mastering HTML: tags, meta, structure.&lt;/p&gt;&lt;/main&gt;
+    &lt;footer&gt;© AediaX&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <div class="output-demo">
+            <span class="output-label"><i class="fas fa-check"></i> EXPLANATION</span>
+            This example includes DOCTYPE, character set, viewport, SEO description, author metadata, favicon, semantic layout, and proper document tree.
+        </div>
+    </div>
+
+    <!-- Important best practices -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-check-double"></i> 12. Best Practices & Summary
+        </div>
+        <ul style="margin-left: 2rem;">
+            <li>Always include <code>&lt;!DOCTYPE html&gt;</code> to avoid quirks mode.</li>
+            <li>Use semantic tags instead of generic divs for better structure.</li>
+            <li>Provide <code>alt</code> attributes for images (accessibility).</li>
+            <li>Define charset UTF-8 and viewport meta for responsive design.</li>
+            <li>Write clean indented code and close all tags correctly.</li>
+            <li>Leverage meta description and title for SEO.</li>
+        </ul>
+    </div>
+
+    <hr>
+    <footer>
+        <i class="far fa-copyright"></i> AediaX Tech Private Limited — Prepared by Amresh Bhuyan <br>
+           </footer>
+</div>
+<!-- Prism line numbers trigger -->
+<script>
+    if (typeof Prism !== 'undefined') {
+        Prism.highlightAll();
+    }
+</script>
+</body>
+</html>
